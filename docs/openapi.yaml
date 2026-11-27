@@ -672,6 +672,234 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/kb:
+    get:
+      tags:
+      - Knowledge Base
+      summary: Get Kb Info
+      operationId: get_kb_info
+      parameters:
+      - name: X-Lab-Group
+        in: header
+        required: false
+        schema:
+          type: string
+          default: anonymous
+          title: X-Lab-Group
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KbInfo'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/kb/documents:
+    get:
+      tags:
+      - Knowledge Base
+      summary: List Kb Documents
+      operationId: list_kb_documents
+      parameters:
+      - name: categoria
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Filtra por categoria, ex.: devolucao'
+          title: Categoria
+        description: 'Filtra por categoria, ex.: devolucao'
+      - name: X-Lab-Group
+        in: header
+        required: false
+        schema:
+          type: string
+          default: anonymous
+          title: X-Lab-Group
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/KbDocumentSummary'
+                title: Response List Kb Documents
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/kb/documents/{doc}:
+    get:
+      tags:
+      - Knowledge Base
+      summary: Get Kb Document
+      operationId: get_kb_document
+      parameters:
+      - name: doc
+        in: path
+        required: true
+        schema:
+          type: string
+          description: 'Nome do arquivo, ex.: quantum_returns.md'
+          title: Doc
+        description: 'Nome do arquivo, ex.: quantum_returns.md'
+      - name: X-Lab-Group
+        in: header
+        required: false
+        schema:
+          type: string
+          default: anonymous
+          title: X-Lab-Group
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KbDocument'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/kb/documents/{doc}/markdown:
+    get:
+      tags:
+      - Knowledge Base
+      summary: Get Kb Document Markdown
+      operationId: get_kb_document_markdown
+      parameters:
+      - name: doc
+        in: path
+        required: true
+        schema:
+          type: string
+          description: 'Nome do arquivo, ex.: quantum_returns.md'
+          title: Doc
+        description: 'Nome do arquivo, ex.: quantum_returns.md'
+      - name: X-Lab-Group
+        in: header
+        required: false
+        schema:
+          type: string
+          default: anonymous
+          title: X-Lab-Group
+      responses:
+        '200':
+          description: Documento original em Markdown
+          content:
+            text/markdown: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/kb/documents/{doc}/sections/{secao}:
+    get:
+      tags:
+      - Knowledge Base
+      summary: Get Kb Section
+      operationId: get_kb_section
+      parameters:
+      - name: doc
+        in: path
+        required: true
+        schema:
+          type: string
+          description: 'Nome do arquivo, ex.: quantum_returns.md'
+          title: Doc
+        description: 'Nome do arquivo, ex.: quantum_returns.md'
+      - name: secao
+        in: path
+        required: true
+        schema:
+          type: string
+          description: 'Número da seção, ex.: 3.1'
+          title: Secao
+        description: 'Número da seção, ex.: 3.1'
+      - name: X-Lab-Group
+        in: header
+        required: false
+        schema:
+          type: string
+          default: anonymous
+          title: X-Lab-Group
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/KbChunk'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/kb/chunks:
+    get:
+      tags:
+      - Knowledge Base
+      summary: List Kb Chunks
+      operationId: list_kb_chunks
+      parameters:
+      - name: doc
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Filtra por documento, ex.: quantum_returns.md'
+          title: Doc
+        description: 'Filtra por documento, ex.: quantum_returns.md'
+      - name: categoria
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: 'Filtra por categoria, ex.: garantia'
+          title: Categoria
+        description: 'Filtra por categoria, ex.: garantia'
+      - name: X-Lab-Group
+        in: header
+        required: false
+        schema:
+          type: string
+          default: anonymous
+          title: X-Lab-Group
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/KbChunk'
+                title: Response List Kb Chunks
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /api/v1/returns/check-eligibility:
     post:
       tags:
@@ -17463,6 +17691,199 @@ components:
       - data_vencimento
       - status
       title: InvoiceResponse
+    KbChunk:
+      properties:
+        chunk_id:
+          type: string
+          title: Chunk Id
+        doc:
+          type: string
+          title: Doc
+        secao:
+          type: string
+          title: Secao
+        titulo:
+          type: string
+          title: Titulo
+        categoria:
+          type: string
+          title: Categoria
+        versao:
+          type: string
+          title: Versao
+        vigencia:
+          type: string
+          title: Vigencia
+        texto:
+          type: string
+          title: Texto
+        caracteres:
+          type: integer
+          title: Caracteres
+      type: object
+      required:
+      - chunk_id
+      - doc
+      - secao
+      - titulo
+      - categoria
+      - versao
+      - vigencia
+      - texto
+      - caracteres
+      title: KbChunk
+    KbDocument:
+      properties:
+        doc:
+          type: string
+          title: Doc
+        titulo:
+          type: string
+          title: Titulo
+        categoria:
+          type: string
+          title: Categoria
+        versao:
+          type: string
+          title: Versao
+        vigencia:
+          type: string
+          title: Vigencia
+        aplicacao:
+          type: string
+          title: Aplicacao
+        secoes:
+          type: integer
+          title: Secoes
+        links:
+          additionalProperties:
+            type: string
+          type: object
+          title: Links
+        conteudo:
+          items:
+            $ref: '#/components/schemas/KbSection'
+          type: array
+          title: Conteudo
+      type: object
+      required:
+      - doc
+      - titulo
+      - categoria
+      - versao
+      - vigencia
+      - aplicacao
+      - secoes
+      - links
+      - conteudo
+      title: KbDocument
+    KbDocumentSummary:
+      properties:
+        doc:
+          type: string
+          title: Doc
+        titulo:
+          type: string
+          title: Titulo
+        categoria:
+          type: string
+          title: Categoria
+        versao:
+          type: string
+          title: Versao
+        vigencia:
+          type: string
+          title: Vigencia
+        aplicacao:
+          type: string
+          title: Aplicacao
+        secoes:
+          type: integer
+          title: Secoes
+        links:
+          additionalProperties:
+            type: string
+          type: object
+          title: Links
+      type: object
+      required:
+      - doc
+      - titulo
+      - categoria
+      - versao
+      - vigencia
+      - aplicacao
+      - secoes
+      - links
+      title: KbDocumentSummary
+    KbInfo:
+      properties:
+        nome:
+          type: string
+          title: Nome
+        versao:
+          type: string
+          title: Versao
+        idioma:
+          type: string
+          title: Idioma
+        documentos:
+          type: integer
+          title: Documentos
+        chunks:
+          type: integer
+          title: Chunks
+        categorias:
+          items:
+            type: string
+          type: array
+          title: Categorias
+        chunking:
+          additionalProperties:
+            type: string
+          type: object
+          title: Chunking
+        embeddings:
+          additionalProperties:
+            anyOf:
+            - type: string
+            - type: boolean
+          type: object
+          title: Embeddings
+        links:
+          additionalProperties:
+            type: string
+          type: object
+          title: Links
+      type: object
+      required:
+      - nome
+      - versao
+      - idioma
+      - documentos
+      - chunks
+      - categorias
+      - chunking
+      - embeddings
+      - links
+      title: KbInfo
+    KbSection:
+      properties:
+        secao:
+          type: string
+          title: Secao
+        titulo:
+          type: string
+          title: Titulo
+        texto:
+          type: string
+          title: Texto
+      type: object
+      required:
+      - secao
+      - titulo
+      - texto
+      title: KbSection
     LabGroupSummary:
       properties:
         group_id:

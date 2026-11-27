@@ -183,3 +183,43 @@ Endpoints para simulação de cenários adversos:
 - `GET /api/v1/lab/rate-limit`: Retorna 429 após 3 requisições/min por grupo.
 - `GET /api/v1/lab/not-found`: Retorna 404.
 - `POST /api/v1/lab/validation`: Valida schema e retorna 422 se inválido.
+
+---
+
+## 9. Knowledge Base (Base de Conhecimento)
+
+Políticas da Quantum em português, divididas em trechos para busca semântica. A API não calcula
+embeddings. Guia completo em [KNOWLEDGE_BASE.md](KNOWLEDGE_BASE.md).
+
+### GET `/api/v1/kb`
+Resumo da base: versão, número de documentos e chunks, categorias e convenções de embeddings
+(modelo sugerido `intfloat/multilingual-e5-small`, prefixos `passage: ` e `query: `).
+
+### GET `/api/v1/kb/documents`
+Lista os documentos. **Query Params:** `categoria` (ex.: `devolucao`, `garantia`).
+
+### GET `/api/v1/kb/documents/{doc}`
+Documento com todas as seções. **Exemplo:** `quantum_returns.md`
+
+### GET `/api/v1/kb/documents/{doc}/markdown`
+Arquivo original em Markdown (`text/markdown`).
+
+### GET `/api/v1/kb/documents/{doc}/sections/{secao}`
+Um trecho. **Exemplo:** `/api/v1/kb/documents/quantum_returns.md/sections/3.1`
+
+### GET `/api/v1/kb/chunks`
+Todos os trechos, prontos para indexar. **Query Params:** `doc`, `categoria`.
+**Exemplo de item:**
+```json
+{
+  "chunk_id": "quantum_returns.md#3.1",
+  "doc": "quantum_returns.md",
+  "secao": "3.1",
+  "titulo": "Direito de arrependimento: prazo para devolver",
+  "categoria": "devolucao",
+  "versao": "3.2",
+  "vigencia": "2026-01-01",
+  "texto": "O cliente que se arrependeu da compra pode devolver o produto em até 30 dias corridos, ...",
+  "caracteres": 392
+}
+```

@@ -23,6 +23,7 @@ EVENT_TYPES = {
     "approval_decision",
     "interaction_created",
     "policy_searched",
+    "kb_lookup",
     "priority_checked",
     "promotion_checked",
     "shipment_lookup",

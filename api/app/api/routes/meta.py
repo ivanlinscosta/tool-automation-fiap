@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 
 from ...config import settings
 from ...db.database import get_db
+from ...kb.loader import KB_VERSION, load_documents
 from ...models.approval import Approval
 from ...models.customer import Customer
 from ...models.event import Event
@@ -68,6 +69,12 @@ async def get_meta(
             "promotions": _count_rows(db, Promotion),
             "interactions": _count_rows(db, Interaction),
             "events": _count_rows(db, Event),
+        },
+        "knowledge_base": {
+            "version": KB_VERSION,
+            "documents": len(load_documents()),
+            "chunks": sum(len(d.sections) for d in load_documents()),
+            "endpoint": "/api/v1/kb",
         },
         "lab_endpoints": LAB_ENDPOINTS,
         "links": {},

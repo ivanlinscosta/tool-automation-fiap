@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .config import settings
 from .db.database import init_db
 from .db.seed import seed_data
+from .kb.loader import load_documents
 from .middleware.request_context import RequestContextMiddleware
 
 
@@ -41,6 +42,7 @@ def _seed_lab_groups_on_startup() -> None:
 async def lifespan(_: FastAPI):
     init_db()
     seed_data()
+    load_documents()  # parse the knowledge base once; malformed docs fail the startup
     if settings.LABS_SEED_ON_STARTUP:
         _seed_lab_groups_on_startup()
     yield
@@ -74,6 +76,7 @@ from .api.routes.events import router as events_router
 from .api.routes.health import router as health_router
 from .api.routes.interactions import router as interactions_router
 from .api.routes.inventory import router as inventory_router
+from .api.routes.kb import router as kb_router
 from .api.routes.lab import router as lab_router
 from .api.routes.labs import router as labs_router
 from .api.routes.logistics import router as logistics_router
@@ -94,6 +97,7 @@ app.include_router(inventory_router)
 app.include_router(orders_router)
 app.include_router(logistics_router)
 app.include_router(policies_router)
+app.include_router(kb_router)
 app.include_router(returns_router)
 app.include_router(support_router)
 app.include_router(approvals_router)

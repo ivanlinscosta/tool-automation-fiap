@@ -682,6 +682,204 @@
    }
   },
   {
+   "name": "Get Kb Info",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Lab-Group",
+      "value": "grupo-01",
+      "type": "text"
+     },
+     {
+      "key": "X-Request-ID",
+      "value": "req-{{$guid}}",
+      "type": "text"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/api/v1/kb",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "api",
+      "v1",
+      "kb"
+     ]
+    },
+    "description": "Resumo da base de conhecimento e convenções de embeddings."
+   }
+  },
+  {
+   "name": "List Kb Documents",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Lab-Group",
+      "value": "grupo-01",
+      "type": "text"
+     },
+     {
+      "key": "X-Request-ID",
+      "value": "req-{{$guid}}",
+      "type": "text"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/api/v1/kb/documents?categoria=devolucao",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "api",
+      "v1",
+      "kb",
+      "documents"
+     ],
+     "query": [
+      {
+       "key": "categoria",
+       "value": "devolucao",
+       "description": ""
+      }
+     ]
+    },
+    "description": ""
+   }
+  },
+  {
+   "name": "Get Kb Document",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Lab-Group",
+      "value": "grupo-01",
+      "type": "text"
+     },
+     {
+      "key": "X-Request-ID",
+      "value": "req-{{$guid}}",
+      "type": "text"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/api/v1/kb/documents/quantum_returns.md",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "api",
+      "v1",
+      "kb",
+      "documents",
+      "quantum_returns.md"
+     ]
+    },
+    "description": ""
+   }
+  },
+  {
+   "name": "Get Kb Document Markdown",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Lab-Group",
+      "value": "grupo-01",
+      "type": "text"
+     },
+     {
+      "key": "X-Request-ID",
+      "value": "req-{{$guid}}",
+      "type": "text"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/api/v1/kb/documents/quantum_returns.md/markdown",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "api",
+      "v1",
+      "kb",
+      "documents",
+      "quantum_returns.md",
+      "markdown"
+     ]
+    },
+    "description": "Arquivo original em Markdown."
+   }
+  },
+  {
+   "name": "Get Kb Section",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Lab-Group",
+      "value": "grupo-01",
+      "type": "text"
+     },
+     {
+      "key": "X-Request-ID",
+      "value": "req-{{$guid}}",
+      "type": "text"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/api/v1/kb/documents/quantum_returns.md/sections/3.1",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "api",
+      "v1",
+      "kb",
+      "documents",
+      "quantum_returns.md",
+      "sections",
+      "3.1"
+     ]
+    },
+    "description": ""
+   }
+  },
+  {
+   "name": "List Kb Chunks",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "X-Lab-Group",
+      "value": "grupo-01",
+      "type": "text"
+     },
+     {
+      "key": "X-Request-ID",
+      "value": "req-{{$guid}}",
+      "type": "text"
+     }
+    ],
+    "url": {
+     "raw": "{{baseUrl}}/api/v1/kb/chunks",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "api",
+      "v1",
+      "kb",
+      "chunks"
+     ]
+    },
+    "description": "Todos os chunks, prontos para gerar embeddings. Filtros opcionais: doc, categoria."
+   }
+  },
+  {
    "name": "Check Return Eligibility",
    "request": {
     "method": "POST",

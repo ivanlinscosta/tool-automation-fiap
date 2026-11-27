@@ -117,6 +117,7 @@ curl -X POST -H "Idempotency-Key: unique-uuid-123" -H "Content-Type: application
 | **Approvals** | POST | `/api/v1/approvals` | Solicitação de aprovação (ex: reembolso alto) |
 | **Refunds** | POST | `/api/v1/refunds` | Processamento de estornos financeiros |
 | **Promotions** | GET | `/api/v1/promotions/eligible` | Consulta de promoções aplicáveis |
+| **Knowledge Base** | GET | `/api/v1/kb/chunks` | Políticas em trechos, prontas para embeddings |
 | **Lab** | GET | `/api/v1/lab/slow` | Endpoint para teste de timeout |
 
 ## Documentação Adicional
@@ -124,6 +125,7 @@ curl -X POST -H "Idempotency-Key: unique-uuid-123" -H "Content-Type: application
 - [Referência da API](docs/API_REFERENCE.md) - Detalhes técnicos de cada endpoint
 - [Modelo de Dados](docs/DATA_MODEL.md) - Estrutura das tabelas e relacionamentos
 - [Cenários de Laboratório](docs/LAB_SCENARIOS.md) - Guia de exercícios práticos
+- [Base de Conhecimento](docs/KNOWLEDGE_BASE.md) - Políticas em trechos para busca semântica com embeddings
 - [Guia dos Laboratórios de Workflow](docs/student-workflow-labs.md) - Convenções dos 12 labs de `/api/v1/labs`
 
 ## Laboratórios de Workflow
@@ -145,6 +147,22 @@ Todo endpoint aceita `?scenario=` (`success`, `validation_error`, `not_found`,
 instrutor, que expõem a resposta correta dos exercícios, exigem o header
 `X-Instructor-Key`.
 
+
+## Base de Conhecimento
+
+A API também serve a base de conhecimento da Quantum: 6 documentos de políticas em português
+(devolução, avaria, garantia, entrega, FAQ e segurança), divididos em 42 trechos com metadados.
+Os alunos consomem o conteúdo pela API e geram os embeddings com o próprio modelo; a API não
+calcula embeddings.
+
+| Recurso | Endpoint |
+|---------|----------|
+| Resumo e convenções de embeddings | `GET /api/v1/kb` |
+| Documentos | `GET /api/v1/kb/documents` |
+| Documento em Markdown | `GET /api/v1/kb/documents/{doc}/markdown` |
+| Trechos prontos para indexar | `GET /api/v1/kb/chunks` |
+
+Guia completo em [docs/KNOWLEDGE_BASE.md](docs/KNOWLEDGE_BASE.md).
 
 ## Comandos Úteis
 
